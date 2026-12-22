@@ -1,0 +1,34 @@
+[
+  {
+    "id": "short_scheduling",
+    "name": "Short Scheduling Request",
+    "subject": "Quick sync on Q1 roadmap",
+    "raw_email": "Hi Sid,\n\nCan we move tomorrow's 11:00 AM roadmap sync to Thursday at 3:00 PM instead? I have an overlapping client call.\n\nThanks,\nPriya",
+    "draft_intent": "Confirm Thursday 3 PM works, ask if she wants the benchmark slides beforehand",
+    "tone": "concise"
+  },
+  {
+    "id": "medium_project_update",
+    "name": "Medium Project Update",
+    "subject": "Weekly Status: Migration & QA Blockers",
+    "raw_email": "Hi team,\n\nQuick update on the staging migration:\n1. Database schema migration finished cleanly last night.\n2. Auth token refresh is still throwing intermittent 401 errors under load—Rohan is investigating and expects a patch by Wednesday EOD.\n3. We need sign-off on the updated API rate limits before Friday 5:00 PM so DevOps can schedule Monday's release window.\n\nPlease review the attached rate-limit sheet and flag any concerns by Thursday noon.\n\nBest regards,\nAnanya Verma\nEngineering Manager\n--\nSent from Outlook for Windows",
+    "draft_intent": "Acknowledge the update, say I will review the rate-limit sheet by Thursday morning, offer to help Rohan test the 401 fix",
+    "tone": "formal"
+  },
+  {
+    "id": "noisy_html_thread",
+    "name": "Noisy HTML + Quoted Thread + Disclaimer",
+    "subject": "Re: Fwd: Vendor invoice #INV-4092 discrepancy",
+    "raw_email": "<html><head><style>body{font-family:Arial,sans-serif;color:#333;}.footer{font-size:10px;color:#888;}</style></head><body><p>Hi Sid,</p><p>Accounts confirmed they billed us for <b>12 seats instead of 8</b> on invoice #INV-4092 ($2,400 instead of $1,600). Could you approve holding payment until they issue a revised credit note? Need your confirmation by 4 PM today.</p><p>Thanks,<br>Karan</p><p>--<br>Karan Mehta | Finance Ops<br>Direct: +91-98765-00000</p><div class='quote'>On Mon, Dec 21, 2026 at 4:15 PM Finance Desk &lt;finance@vendor.example&gt; wrote:<br>&gt; Hi Karan,<br>&gt; Please find attached invoice #INV-4092 for December software licenses.<br>&gt; Payment is due within 7 business days.<br>&gt; On Fri, Dec 18, 2026 at 11:02 AM Karan Mehta wrote:<br>&gt;&gt; Can you send over the December invoice before Monday?<br>&gt;&gt; Thanks!</div><div class='footer'>CONFIDENTIALITY NOTICE: This email and any attachments are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error please notify the system manager immediately and delete it from your system. Please consider the environment before printing this email.</div></body></html>",
+    "draft_intent": "Approve holding payment, ask Karan to request the revised invoice for 8 seats ($1,600) and cc me once received",
+    "tone": "formal"
+  },
+  {
+    "id": "urgent_incident_alert",
+    "name": "Urgent Production Issue",
+    "subject": "URGENT: CSV export timing out for enterprise client",
+    "raw_email": "Sid,\n\nApex Logistics just escalated—their monthly compliance CSV export (~120k rows) is hitting a 504 gateway timeout since this morning's deploy. Their compliance audit starts tomorrow at 9 AM.\n\nCan we either bump the export timeout temporarily or run the report manually for them in the next 2 hours? Let me know what you need from support.\n\n- Marcus\nSent from my iPhone",
+    "draft_intent": "Confirm I am looking into it right now, will generate their CSV manually within 1 hour as an immediate workaround and check the timeout regression right after",
+    "tone": "friendly"
+  }
+]
