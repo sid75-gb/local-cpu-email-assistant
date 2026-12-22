@@ -1,0 +1,7 @@
+.venv/
+models/
+__pycache__/
+*.pyc
+.env
+.vscode/
+benchmark_results.md
