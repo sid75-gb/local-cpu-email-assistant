@@ -4,9 +4,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-# ~3,500 chars ≈ ~875 tokens, safely leaving headroom inside n_ctx=2048
+# ~4,200 chars ≈ ~1,050 tokens, safely leaving headroom inside n_ctx=2048
 # for the system prompt, task instructions, and generated output.
-DEFAULT_MAX_CHARS = 3500
+DEFAULT_MAX_CHARS = 4200
 
 HTML_TAG_RE = re.compile(
     r"<(?:html|head|body|div|p|br|table|tr|td|style|script|span|a|ul|ol|li|b|strong)\b",
@@ -124,7 +124,11 @@ def clean_email(raw_text: str, max_chars: int = DEFAULT_MAX_CHARS) -> CleanedEma
 
     was_truncated = False
     if len(text) > max_chars:
-        text = text[:max_chars].rsplit(" ", 1)[0].rstrip() + "\n[...truncated]"
+        head_budget = int(max_chars * 0.6)
+        tail_budget = int(max_chars * 0.4)
+        head = text[:head_budget].rsplit(" ", 1)[0].rstrip()
+        tail = text[-tail_budget:].split(" ", 1)[-1].lstrip()
+        text = f"{head}\n\n[...middle section trimmed for memory safety...]\n\n{tail}"
         was_truncated = True
 
     cleaned_chars = len(text)
