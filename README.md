@@ -74,6 +74,46 @@ Optional runtime overrides via environment variables: `MODEL_PATH`, `N_THREADS` 
 
 ---
 
+## Sample Output (`noisy_html_thread`)
+
+<details>
+<summary>Click to view real <code>/summarize</code> JSON and <code>/draft</code> reply</summary>
+
+### `/summarize` Response (Raw HTML + Quoted Thread + Disclaimer)
+```{
+  "result": {
+    "summary": "Karan is requesting approval to hold payment on invoice #INV-4092 until a revised credit note is issued.",
+    "action_items": [
+      "Approve payment hold"
+    ],
+    "urgency": "high",
+    "key_dates": [
+      "4 PM today"
+    ]
+  },
+  "preprocessing": {
+    "original_chars": 447,
+    "cleaned_chars": 243,
+    "reduction_pct": 45.6,
+    "was_truncated": false
+  },
+  "metrics": {
+    "latency_seconds": 7.38,
+    "prompt_tokens": 151,
+    "completion_tokens": 55,
+    "end_to_end_tok_per_sec": 7.5,
+    "ram_rss_mb": 1738.6
+  }
+}
+```
+
+### `/draft` Response (Formal Tone)
+>"draft_reply": "Subject: Re: Vendor invoice #INV-4092 discrepancy\n\nHi Karan,\n\nI have reviewed the invoice and confirm that it was billed for 12 seats instead of 8. To resolve this discrepancy, I would like to hold the payment until the vendor issues a revised credit note for 8 seats, which would amount to $1,600. Please request the revised invoice and cc me once it is received.\n\nThanks,\nSid"
+
+</details>
+
+---
+
 ## Benchmark Report
 
 ### Test Environment & Resource Footprint
